@@ -1,0 +1,3 @@
+interface:
+  display_name: "BoB Plan"
+  short_description: "Map flows, plan tests, split work into tasks"

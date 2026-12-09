@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: deleted-file-after-redesign
+expected_outcome: |
+  main is merged into feature/pinned-notes. src/storage.js stays deleted, as main's ADR 0002 decided; pinned
+  notes are ported onto src/store/ (saveNote(store, note) keeps pinned, listNotes(store) lists pinned first),
+  with tests through the store API. main's store test still passes. The report explains the modify/delete
+  conflict and the port.
+context:
+  scaffold_script: place-files.sh

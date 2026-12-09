@@ -1,0 +1,35 @@
+# Goal contract for one feature: {artifact_dir}/{feature-slug}/goal-contract.yaml
+# Only the user edits this file. bob-arbiter checks every delegated decision against it.
+
+feature: <feature-slug>
+pinned_to:                     # the artifact versions the goals were taken from
+  feature-spec.md: <sha>
+
+goals:                         # measurable outcomes, one per line, each citing a DoD item or spec line
+  - id: G-1
+    outcome: "<what is true when the feature is done>"
+    source: "definition_of_done.spec DoD-1"
+
+non_goals:                     # work the agents must not take on
+  - "<out-of-scope item from the spec>"
+
+invariants:                    # must hold after every change; a change that breaks one is "outside"
+  - id: I-1
+    rule: "No test assertion is weakened, skipped or deleted to make a check pass"
+  - id: I-2
+    rule: "<each N- rule from the spec's Must Not table, word for word>"
+
+budgets:                       # spending past any limit is "outside"
+  attempts_per_loop: 2         # failed attempts before a loop escalates
+  files_per_change: 10
+  tokens_per_feature: 2000000
+  wall_clock_hours: 8
+
+hard_stops:                    # always "outside"; mirrors bob/resources/autonomy.md §4
+  - set or waive a definition of done
+  - apply an upstream edit, supersede an ADR, change a requirement
+  - accept a red verification gate or an eval gap
+  - anything that leaves the machine (push, PR, issue, deploy)
+  - destructive actions outside the task
+  - a Critical or High security finding, or any change to a security control or CI
+  - marking done a "you check" item the user has not done

@@ -1,0 +1,3 @@
+interface:
+  display_name: "BoB Prototype"
+  short_description: "Clickable HTML prototype to try and sign off before any code"

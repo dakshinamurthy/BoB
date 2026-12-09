@@ -1,0 +1,34 @@
+{
+  "capabilities": [
+    {
+      "name": "plan",
+      "description": "Map user flows, write a risk-based test plan with Playwright-ready E2E cases, and split the work into vertical-slice tasks.",
+      "after": [
+        "security"
+      ],
+      "before": [
+        "eval-plan",
+        "build"
+      ],
+      "is-required": true,
+      "ai_only": false,
+      "model": "thinking",
+      "runs": "sandbox",
+      "inputs": [
+        ".sdlc/config.yaml",
+        "feature-spec.md",
+        "technical-design.md",
+        "security-review.md (hand-off notes)",
+        "prompt.md (AI features)",
+        "golden-data.* (AI features)",
+        "progress.yaml.stacks and stacks_in_scope",
+        "designs the user provides"
+      ],
+      "outputs": [
+        "{artifact_dir}/{feature-slug}/user-flows.md",
+        "{artifact_dir}/{feature-slug}/test-plan.md",
+        "{artifact_dir}/{feature-slug}/tasks.md"
+      ]
+    }
+  ]
+}

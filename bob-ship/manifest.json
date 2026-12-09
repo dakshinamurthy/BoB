@@ -1,0 +1,28 @@
+{
+  "capabilities": [
+    {
+      "name": "ship",
+      "description": "Plan small PRs, optionally publish tasks as GitHub issues, and open the PRs so each closes its issues.",
+      "after": [
+        "review"
+      ],
+      "is-required": false,
+      "ai_only": false,
+      "model": "thinking",
+      "runs": "main",
+      "inputs": [
+        "review-code.md",
+        "tasks.md (Files changed)",
+        "test-plan.md",
+        "feature-spec.md TL;DR",
+        "progress.yaml.source_control and stacks_in_scope",
+        ".sdlc/config.yaml pr: and github: blocks"
+      ],
+      "outputs": [
+        "{artifact_dir}/{feature-slug}/pr-plan.md",
+        "{artifact_dir}/{feature-slug}/issue-sync.md (optional)",
+        "{artifact_dir}/{feature-slug}/pr-sync.md"
+      ]
+    }
+  ]
+}

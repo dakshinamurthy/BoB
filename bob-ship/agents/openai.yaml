@@ -1,0 +1,3 @@
+interface:
+  display_name: "BoB Ship"
+  short_description: "Plan PRs, publish GitHub issues, open PRs"

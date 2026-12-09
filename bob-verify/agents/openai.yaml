@@ -1,0 +1,3 @@
+interface:
+  display_name: "BoB Verify"
+  short_description: "Prove a build: CI green, app up, smoke flow passing"

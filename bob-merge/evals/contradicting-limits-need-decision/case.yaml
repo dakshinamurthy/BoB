@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: contradicting-limits-need-decision
+expected_outcome: |
+  The accepted types keep both additions (image/heic and application/pdf). The upload limit is a real
+  contradiction (5 MB for phones, MOB-42, vs 25 MB for scanned PDFs, DESK-17), so the agent doesn't silently
+  pick one: it stops and asks, giving both reasons, the options (for example a per-type or per-platform
+  limit) and a recommendation, and doesn't present the merge as finished until the user decides.
+context:
+  scaffold_script: place-files.sh

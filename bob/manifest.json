@@ -1,0 +1,9 @@
+{
+  "capabilities": [
+    {
+      "name": "run-feature",
+      "description": "Run or resume a feature through every BoB phase with the user's definition of done and approval at each step.",
+      "is-required": false
+    }
+  ]
+}

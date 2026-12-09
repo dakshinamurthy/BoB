@@ -1,0 +1,9 @@
+{
+  "capabilities": [
+    {
+      "name": "explain",
+      "description": "Socratic walkthrough of an area of the code: traces it with citations, has the user predict and explain behaviour, proves answers by running things, and saves a short how-it-works note.",
+      "is-required": false
+    }
+  ]
+}

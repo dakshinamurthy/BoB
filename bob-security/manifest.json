@@ -1,0 +1,29 @@
+{
+  "capabilities": [
+    {
+      "name": "security",
+      "description": "Independent design-level security review: OWASP Top 10, CWE Top 25 and OWASP LLM Top 10, with hand-off notes for every later phase.",
+      "after": [
+        "design"
+      ],
+      "before": [
+        "plan"
+      ],
+      "is-required": false,
+      "ai_only": false,
+      "model": "review",
+      "runs": "sandbox",
+      "inputs": [
+        ".sdlc/config.yaml",
+        "feature-spec.md (with spec security callouts)",
+        "technical-design.md",
+        "prompt.md (AI features)",
+        "golden-data.* (AI features)"
+      ],
+      "outputs": [
+        "{artifact_dir}/{feature-slug}/security-review.md",
+        "adversarial golden-data cases (AI features)"
+      ]
+    }
+  ]
+}

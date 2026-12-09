@@ -1,0 +1,2 @@
+name: uncommitted-work-after-leave
+description: A developer back from leave has uncommitted, untested work on a branch that main has moved far past. The work must be kept (a WIP commit, never a stash) and ported into the redesign with the rest of the branch.

@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: lockfile-and-migration-numbers
+expected_outcome: |
+  main is merged into feature/note-pinning. package.json keeps both new dependencies (marked and sortablejs).
+  deps.lock is regenerated with `npm run lock`, not hand-merged. Both branches added a migration numbered 003;
+  main's has already run on staging, so it stays 003 and the feature's pinned migration becomes 004. All tests
+  pass, feature/note-pinning itself ends at the merge commit, and the report explains the lockfile and the
+  renumbering.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,28 @@
+{
+  "capabilities": [
+    {
+      "name": "verify",
+      "description": "Prove the build works: CI green on the pushed commit, the app up with the user's launch command, and a smoke flow passing against it.",
+      "after": [
+        "build"
+      ],
+      "before": [
+        "review"
+      ],
+      "is-required": false,
+      "ai_only": false,
+      "model": "generation",
+      "runs": "main",
+      "inputs": [
+        ".sdlc/config.yaml (verify block)",
+        "tasks.md",
+        "user-flows.md",
+        "technical-design.md",
+        "progress.yaml.source_control"
+      ],
+      "outputs": [
+        "{artifact_dir}/{feature-slug}/verify/<run-id>/report.md"
+      ]
+    }
+  ]
+}

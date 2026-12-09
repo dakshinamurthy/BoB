@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: semantic-clash-parallel-features
+expected_outcome: |
+  main is merged into feature/instagram-import (a merge, not a rebase). The + New menu and the routes keep
+  both features' additions. The two `tags` column definitions become one, and readDraft handles both uses:
+  null tags (a screenshot before Claude suggests any) and imported JSON tags, with a test for each. All
+  tests pass, and the report explains each conflict, including the tags clash.
+context:
+  scaffold_script: place-files.sh

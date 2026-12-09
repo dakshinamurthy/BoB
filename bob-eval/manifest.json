@@ -1,0 +1,73 @@
+{
+  "capabilities": [
+    {
+      "name": "eval-plan",
+      "description": "AI features: quality criteria, rubric, LLM-judge prompt, dev/holdout split, user-set thresholds and the human scoring plan.",
+      "after": [
+        "plan"
+      ],
+      "before": [
+        "build"
+      ],
+      "is-required": false,
+      "ai_only": true,
+      "model": "thinking",
+      "runs": "sandbox",
+      "inputs": [
+        ".sdlc/config.yaml",
+        "feature-spec.md",
+        "prompt.md",
+        "technical-design.md",
+        "security-review.md",
+        "test-plan.md",
+        "golden-data.*"
+      ],
+      "outputs": [
+        "{artifact_dir}/{feature-slug}/evals/eval-plan.md",
+        "{artifact_dir}/{feature-slug}/evals/rubric.json",
+        "{artifact_dir}/{feature-slug}/evals/judge-prompt.md"
+      ]
+    },
+    {
+      "name": "run-evals",
+      "description": "Run the golden dataset through the feature, apply deterministic checks and the LLM judge, and report against the user's thresholds.",
+      "after": [
+        "eval-plan"
+      ],
+      "is-required": false,
+      "ai_only": true,
+      "model": "review",
+      "runs": "sandbox",
+      "inputs": [
+        "evals/eval-plan.md",
+        "evals/rubric.json",
+        "evals/judge-prompt.md",
+        "golden-data.json",
+        "the project's eval harness"
+      ],
+      "outputs": [
+        "{artifact_dir}/{feature-slug}/evals/runs/<run-id>.jsonl",
+        "{artifact_dir}/{feature-slug}/evals/eval-report.md"
+      ]
+    },
+    {
+      "name": "calibrate-judge",
+      "description": "Human-in-the-loop scoring of a blind sample to measure and fix judge-human agreement.",
+      "after": [
+        "run-evals"
+      ],
+      "is-required": false,
+      "ai_only": true,
+      "model": "review",
+      "runs": "main",
+      "inputs": [
+        "the latest eval run",
+        "evals/rubric.json"
+      ],
+      "outputs": [
+        "{artifact_dir}/{feature-slug}/evals/hitl/<run-id>.md",
+        "agreement in evals/eval-report.md"
+      ]
+    }
+  ]
+}

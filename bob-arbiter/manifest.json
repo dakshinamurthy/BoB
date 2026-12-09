@@ -1,0 +1,20 @@
+{
+  "capabilities": [
+    {
+      "name": "arbiter",
+      "description": "Judges one proposed agent decision against the feature's goal contract and answers inside (proceed), edge (proceed and flag) or outside (ask the user).",
+      "is-required": false,
+      "ai_only": true,
+      "runs": "sandbox",
+      "inputs": [
+        "{artifact_dir}/{feature-slug}/goal-contract.yaml",
+        "the proposal: action, source gate or loop, touched files, evidence",
+        "progress.yaml budgets spent"
+      ],
+      "outputs": [
+        "a verdict: inside, edge or outside, with reasons",
+        "progress.yaml.autonomy_log entry"
+      ]
+    }
+  ]
+}

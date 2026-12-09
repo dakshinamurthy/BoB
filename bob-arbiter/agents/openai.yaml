@@ -1,0 +1,3 @@
+interface:
+  display_name: "BoB Arbiter"
+  short_description: "Decide whether an agent decision stays inside the feature goals"

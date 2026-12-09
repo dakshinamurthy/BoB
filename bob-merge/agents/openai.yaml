@@ -1,0 +1,3 @@
+interface:
+  display_name: "BoB Merge"
+  short_description: "Resolve merge conflicts keeping both branches' intent, proven by the full test suite"

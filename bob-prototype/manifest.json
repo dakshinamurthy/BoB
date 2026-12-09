@@ -1,0 +1,26 @@
+{
+  "capabilities": [
+    {
+      "name": "prototype",
+      "description": "Build a clickable, self-contained HTML prototype in the project's look, iterate on it with the user's feedback in rounds, and record the version they sign off for spec to build from.",
+      "before": [
+        "spec"
+      ],
+      "is-required": false,
+      "ai_only": false,
+      "model": "thinking",
+      "runs": "main",
+      "inputs": [
+        ".sdlc/config.yaml",
+        "the user's request, verbatim",
+        "the project's design tokens or stylesheet, if any",
+        "screens the feature sits beside, read only"
+      ],
+      "outputs": [
+        "{artifact_dir}/{feature-slug}/prototype/v<N>/index.html",
+        "{artifact_dir}/{feature-slug}/prototype/feedback.md",
+        "progress.yaml.phases.prototype"
+      ]
+    }
+  ]
+}

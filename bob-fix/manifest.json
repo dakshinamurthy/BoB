@@ -1,0 +1,25 @@
+{
+  "capabilities": [
+    {
+      "name": "fix",
+      "description": "Fixes one reported bug in an existing codebase: learn the code and its rules around the bug, reproduce it with a failing test, fix it in the codebase's own patterns, and prove the test passes with no new side effects.",
+      "is-required": false,
+      "ai_only": false,
+      "runs": "main",
+      "inputs": [
+        ".sdlc/config.yaml",
+        "the bug report (GitHub issue, docs/issues/NNNN-*.md, a CI log, or the user's words)",
+        "feature-spec.md, technical-design.md, test-plan.md (pinned versions, read only)",
+        "CLAUDE.md / AGENTS.md, CODING_STANDARDS.md, linter and formatter configs",
+        "docs/architecture.md and docs/adr/*",
+        "templates/readable-code.md",
+        "the source and tests of the owning module, its callers and its neighbours"
+      ],
+      "outputs": [
+        "a failing-then-passing test and the fix, in one commit",
+        "{artifact_dir}/{feature-slug}/fixes/<id>.md",
+        "progress.yaml.fixes.<id>"
+      ]
+    }
+  ]
+}

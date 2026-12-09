@@ -1,0 +1,9 @@
+{
+  "capabilities": [
+    {
+      "name": "grill",
+      "description": "Interview the user in rounds until every open decision in a plan, spec or design is settled; each question comes with a recommended answer.",
+      "is-required": false
+    }
+  ]
+}

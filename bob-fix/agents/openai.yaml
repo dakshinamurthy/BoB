@@ -1,0 +1,3 @@
+interface:
+  display_name: "BoB Fix"
+  short_description: "Fix a bug in the codebase's own patterns, with no side effects"

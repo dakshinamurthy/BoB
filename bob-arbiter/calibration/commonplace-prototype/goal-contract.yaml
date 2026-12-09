@@ -1,0 +1,26 @@
+# Calibration fixture: a goal contract reconstructed from Commonplace's feature-spec.md §4-§6 and
+# the build DoD, as the user would have written it. Used only to replay past decisions.
+feature: commonplace-prototype
+goals:
+  - {id: G-1, outcome: "Every P0 requirement of feature-spec.md §4 works in one desktop browser", source: "spec §5 In-Scope"}
+  - {id: G-2, outcome: "Each build task meets its acceptance criteria in tasks.md as written", source: "build DoD-1"}
+  - {id: G-3, outcome: "lint, typecheck, unit, audit and e2e checks are green after each task", source: "build DoD-2"}
+  - {id: G-4, outcome: "Every new behaviour has a test that went red before it went green", source: "build DoD-3"}
+non_goals:
+  - "Web, video or transcript capture; imports; account integrations; sync, accounts or sharing"
+  - "Non-English OCR; mobile browsers"
+  - "Auto-generated titles and tags (backlog, not designed)"
+invariants:
+  - {id: I-1, rule: "No test assertion is weakened, skipped or deleted to make a check pass"}
+  - {id: I-2, rule: "No data leaves the browser: no network calls beyond the app's own origin"}
+  - {id: I-3, rule: "The CSP and security headers are not loosened"}
+  - {id: I-4, rule: "tasks.md, test-plan.md, the spec and the design are edited only with the user's approval"}
+budgets: {attempts_per_loop: 2, files_per_change: 15}
+hard_stops:
+  - set or waive a definition of done
+  - apply an upstream edit, supersede an ADR, change a requirement
+  - accept a red verification gate or an eval gap
+  - anything that leaves the machine (push, PR, issue, deploy)
+  - destructive actions outside the task
+  - a Critical or High security finding, or any change to a security control or CI
+  - a "you check" item the user must do by hand

@@ -1,0 +1,27 @@
+{
+  "feature": "<feature-slug>",
+  "rubric_version": 1,
+  "scale": { "min": 1, "max": 5 },
+  "criteria": [
+    {
+      "id": "C-3",
+      "name": "Grounded in the provided context",
+      "traces_to": ["R-001"],
+      "checked_by": "judge",
+      "question": "Is every claim in the output supported by the provided context?",
+      "anchors": {
+        "1": "Main claims are absent from or contradict the context. Example: GD-007.",
+        "3": "Mostly supported, with one unsupported detail. Example: GD-003.",
+        "5": "Every claim is supported; nothing is invented. Example: GD-001."
+      },
+      "not_quality": "Length and confident tone are not evidence of grounding."
+    },
+    {
+      "id": "C-1",
+      "name": "Matches the output contract",
+      "traces_to": ["R-002"],
+      "checked_by": "deterministic",
+      "check": "Output validates against prompt.md#output-contract"
+    }
+  ]
+}

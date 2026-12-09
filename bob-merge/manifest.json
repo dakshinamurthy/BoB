@@ -1,0 +1,23 @@
+{
+  "capabilities": [
+    {
+      "name": "merge",
+      "description": "Resolves merge conflicts between branches: maps every conflict without touching anyone's checkout, keeps both sides' intent, catches semantic clashes git doesn't flag, proves the result with the full test suite, and reports each resolution.",
+      "is-required": false,
+      "ai_only": false,
+      "runs": "main",
+      "inputs": [
+        ".sdlc/config.yaml",
+        "the target and source branches (default source: the repo's default branch)",
+        "each side's PRs, commit messages and feature folders (feature-spec.md, technical-design.md, tasks.md)",
+        "CLAUDE.md / AGENTS.md, docs/architecture.md and docs/adr/*",
+        "linter and formatter configs"
+      ],
+      "outputs": [
+        "a merge commit on the target branch, in its own worktree",
+        "{artifact_dir}/{feature-slug}/merges/<date>-<source>.md",
+        "progress.yaml.merges.<date>"
+      ]
+    }
+  ]
+}

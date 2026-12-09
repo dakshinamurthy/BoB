@@ -1,0 +1,3 @@
+interface:
+  display_name: "BoB Eval"
+  short_description: "Plan, run and calibrate evals for AI features"

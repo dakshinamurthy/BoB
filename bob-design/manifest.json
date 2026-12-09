@@ -1,0 +1,33 @@
+{
+  "capabilities": [
+    {
+      "name": "design",
+      "description": "Grill the user on every open decision, then write a short, decision-complete technical design for the MVP.",
+      "after": [
+        "spec"
+      ],
+      "before": [
+        "security"
+      ],
+      "is-required": true,
+      "ai_only": false,
+      "model": "thinking",
+      "runs": "main",
+      "inputs": [
+        ".sdlc/config.yaml",
+        "feature-spec.md",
+        "prompt.md (AI features)",
+        "golden-data.* (AI features)",
+        "progress.yaml.stacks",
+        "source-control plan from the orchestrator: proposed_branch_name, base_branch, repositories[]",
+        "docs/architecture.md and docs/adr/* (project-wide architecture records)"
+      ],
+      "outputs": [
+        "{artifact_dir}/{feature-slug}/technical-design.md",
+        "refined golden-data.* (AI features)",
+        "docs/adr/NNNN-*.md (lasting decisions)",
+        "docs/architecture.md (created if missing)"
+      ]
+    }
+  ]
+}

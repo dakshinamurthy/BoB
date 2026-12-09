@@ -1,0 +1,3 @@
+interface:
+  display_name: "BoB Explain"
+  short_description: "Understand code by being questioned on it"

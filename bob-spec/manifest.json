@@ -1,0 +1,25 @@
+{
+  "capabilities": [
+    {
+      "name": "spec",
+      "description": "Interview the user and write an MVP-scoped feature spec; detect AI features and draft prompt.md and the golden dataset.",
+      "before": [
+        "design"
+      ],
+      "is-required": true,
+      "ai_only": false,
+      "model": "thinking",
+      "runs": "sandbox",
+      "inputs": [
+        ".sdlc/config.yaml",
+        "the user's request, verbatim",
+        "{artifact_dir}/{feature-slug}/prototype/<signed-off version>/index.html and prototype/feedback.md, when a prototype was signed off"
+      ],
+      "outputs": [
+        "{artifact_dir}/{feature-slug}/feature-spec.md",
+        "{artifact_dir}/{feature-slug}/prompt.md (AI features)",
+        "{artifact_dir}/{feature-slug}/golden-data.md / .json (AI features)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "capabilities": [
+    {
+      "name": "build",
+      "description": "Build one task from tasks.md test-first (agreed seams, red-green loop, full checks, acceptance criteria); one fresh sandbox per task.",
+      "after": [
+        "plan"
+      ],
+      "before": [
+        "verify"
+      ],
+      "is-required": true,
+      "ai_only": false,
+      "model": "generation",
+      "runs": "sandbox per task",
+      "inputs": [
+        ".sdlc/config.yaml",
+        "the task's entry in tasks.md (not other tasks' details)",
+        "the test cases and GD- cases it links",
+        "feature-spec.md §5 Must Not (the N- rules)",
+        "technical-design.md",
+        "security-review.md",
+        "prompt.md (AI features)",
+        "evals/* and the latest eval report (AI tasks)",
+        "in-scope stacks",
+        "docs/architecture.md and docs/adr/* (project-wide architecture records)"
+      ],
+      "outputs": [
+        "tests and source code in the project",
+        "task status and Files changed in tasks.md",
+        "docs/architecture.md (the design's Architecture Changes, as code lands)"
+      ]
+    }
+  ]
+}
