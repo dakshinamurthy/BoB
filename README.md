@@ -78,6 +78,7 @@ BoB is nine phase skills, six companion skills (grill, explain, prototype, fix, 
 | Explain | `bob-explain` | Understand code by being questioned on it; saves a how-it-works note |
 | Prototype | `bob-prototype` | Click through an HTML version of the feature and sign it off before any code |
 | Fix | `bob-fix` | Fix one reported bug: learn the code around it, failing test, fix in the repo's own patterns, prove no side effects |
+| Status | `bob-status` | See where a project stands across every worktree and branch, and what to do next |
 | Merge | `bob-merge` | Resolve merge conflicts between branches: keep both sides' intent, catch semantic clashes, prove it with the full test suite |
 | Arbiter | `bob-arbiter` | Judge a delegated decision against the feature's goal contract: inside, edge or outside |
 
@@ -97,6 +98,7 @@ Security runs through the pipeline, not just at the end. `spec` raises non-block
 | **`bob-explain/`** | Code-understanding skill: questions you on an area of code and saves a cited note. |
 | **`bob-prototype/`** | Prototype skill: a self-contained HTML mock in the project's look, revised in feedback rounds until you sign off. |
 | **`bob-fix/`** | Bug-fix skill: learns the code first, fixes one bug test-first, proves no side effects. |
+| **`bob-status/`** | Status skill: rebuilds a ranked next-steps page from every feature record, worktree, branch, PR and issue (`scripts/bob-status.py`). |
 | **`bob-merge/`** | Merge-conflict skill: maps conflicts without touching a checkout, keeps both branches' intent, proves the merge with the full suite. |
 | **`bob-arbiter/`** | Judges delegated decisions against `templates/goal-contract.yaml`, on a different model from the worker. |
 | **`scripts/check-skills.py`** | Structural checks for the skills; CI runs it on every push. |
@@ -200,6 +202,7 @@ A new feature starts as a **spike** unless you ask for the full pipeline: an HTM
 | Review an open PR, or what changed since the last review | `bob-review` (PR mode) |
 | See and try a feature before any code | `bob-prototype` |
 | Fix a reported bug (no side effects) | `bob-fix` |
+| Come back to a project after a break, or see what several agents left | `bob-status` |
 | Bring a branch up to date, or resolve merge conflicts | `bob-merge` |
 | Build independent tasks side by side | `bob` with `build.parallel.enabled: true` ([parallel-build.md](bob/resources/parallel-build.md)) |
 | Let agents decide inside the feature's goals | `bob-arbiter` + `goal-contract.yaml` |
