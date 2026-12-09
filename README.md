@@ -34,6 +34,14 @@ BoB (as in Bob the Builder) takes a feature from idea to a reviewed, working MVP
 
 This README is the complete guide for first-time setup and day-to-day use.
 
+## Why I built this
+
+AI agents write code fast, and that's the problem: they'll happily build the wrong thing, skip the tests that matter, and approve their own work. BoB is my answer. Every phase leaves an artifact you can read, a person approves each step against their own definition of done, and the code is reviewed by a different model from the one that wrote it.
+
+I'd built an internal version of this approach before. BoB is a ground-up, independent rebuild, written in the open and grounded in Matt Pocock's skills.
+
+— Dakshinamurthy B M
+
 ## What's in this repository
 
 This repository holds BoB's **skills** (`bob`, `bob-*`) and shared **templates**. They run in both **Claude Code** and **Codex** (see `bob/resources/platforms.md`).
