@@ -1,6 +1,6 @@
 # BoB
 
-<p align="center"><img src="assets/banner.svg" alt="BoB the Builder: measure twice, merge once" width="720"></p>
+<p align="center"><img src="assets/bob.webp" alt="BoB, a cartoon builder in a red hard hat holding a wrench and giving a thumbs up on a building site" width="720"></p>
 
 > BoB has never shipped a feature without a definition of done. He once refused to pour concrete until someone wrote down what "dry enough" meant.
 
