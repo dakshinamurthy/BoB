@@ -25,8 +25,8 @@ Every model call re-reads the whole conversation so far, so a long session pays 
 
 - **One feature per session.** Never start a second feature in a session that worked on another.
 - **A new session at each phase of the full pipeline.** When a phase's gate is approved, record it in `progress.yaml`, then tell the user to start a new session and say "resume the feature". A spike stays in one session unless the next rule applies.
-- **Hand off at the first compaction.** When the conversation has been summarised to make room, finish the task in hand, record where things stand in `progress.yaml`, and stop with the same instruction. Don't start the next task or phase in that session. A headless run just ends there; the next run is a new session.
+- **Hand off at the first compaction.** When the conversation has been summarised to make room, finish the task in hand, record where things stand in `progress.yaml`'s `handoff` block (`bob-status/SKILL.md`), and stop with the same instruction. Don't start the next task or phase in that session. A headless run just ends there; the next run is a new session.
 - **Build with task agents.** A task done by a sub-agent with a short brief costs far less than the same task late in a long session. Give each agent one task (`parallel-build.md` does this for waves; it pays off for serial tasks too).
 - **Fewer, larger commands.** Chain related shell steps into one call; each call is another re-read.
 
-The feature folder (`progress.yaml`, prototype, notes) is the hand-off: the next session reads it, and nothing that matters may live only in the conversation.
+Every session that ends, for any reason, writes that `handoff` block for its own feature: `next` in the user's terms and anything `left_open`. `bob-status` reads it to tell the user where to pick up. The feature folder (`progress.yaml`, prototype, notes) is the hand-off: the next session reads it, and nothing that matters may live only in the conversation.

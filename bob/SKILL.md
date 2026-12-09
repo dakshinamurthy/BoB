@@ -34,6 +34,7 @@ flowchart LR
 | — | `bob-grill` | stress-test any plan by interview |
 | — | `bob-explain` | understand code by being questioned on it |
 | — | `bob-fix` | fix one reported bug in the codebase's own patterns, with no new side effects |
+| — | `bob-status` | see where a project stands and what to do next, across every worktree and branch |
 | — | `bob-merge` | resolve merge conflicts between branches, keeping both sides' intent |
 | — | `bob-arbiter` | judge a delegated decision against the goal contract: inside, edge or outside |
 
@@ -41,7 +42,7 @@ Each skill's `manifest.json` is its contract: what it reads (`inputs`), writes (
 
 ## Setup
 
-0. **Mode**: read `autonomy.mode` (conservative, moderate or aggressive; default conservative) and tell the user which gates it will answer for them ([resources/autonomy.md](resources/autonomy.md)). In moderate or aggressive mode, offer to collect every phase's definition of done now, since no mode can set one. If the feature has a `digest.md` newer than the last session, show it first ([resources/events.md](resources/events.md) §3).
+0. **Mode**: read `autonomy.mode` (conservative, moderate or aggressive; default conservative) and tell the user which gates it will answer for them ([resources/autonomy.md](resources/autonomy.md)). In moderate or aggressive mode, offer to collect every phase's definition of done now, since no mode can set one. Run `bob-status` and show its first next steps, so a return after a break starts from the whole project; then, if the feature has a `digest.md` newer than the last session, show it ([resources/events.md](resources/events.md) §3).
 1. **Project**: the cwd when it has `.sdlc/config.yaml`; otherwise create the config with the user from [resources/config-schema.md](resources/config-schema.md).
 2. **BoB path**: `bob.module_path`; skills and templates resolve from there ([resources/paths.md](resources/paths.md)).
 3. **Lane**: offer the spike lane as the default; run the full pipeline when the user asks for it or is promoting a kept spike. A spike follows [resources/spike.md](resources/spike.md) from here instead of the steps below.

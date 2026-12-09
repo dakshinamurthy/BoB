@@ -1,0 +1,19 @@
+{
+  "capabilities": [
+    {
+      "name": "status",
+      "description": "Publish where a project stands across every worktree, branch, feature record, PR and issue, with ranked next steps.",
+      "is-required": false,
+      "model": "generation",
+      "runs": "main",
+      "inputs": [
+        "{artifact_dir}/*/progress.yaml (every branch and worktree)",
+        "git worktrees and branches",
+        "open PRs and issues (gh)"
+      ],
+      "outputs": [
+        "status page (stdout, or --out)"
+      ]
+    }
+  ]
+}
