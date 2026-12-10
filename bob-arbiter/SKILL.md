@@ -54,6 +54,8 @@ Append to `progress.yaml.autonomy_log`:
 
 Return the verdict to the caller. **Inside**: proceed. **Edge**: proceed, and list it in the phase summary for the user. **Outside**: stop and ask the user, showing the reasons.
 
+A proposal to **start a session**, when the caller is a sub-agent or sandbox, can't be acted on where it is: on inside or edge the caller writes a brief and returns `SESSION_REQUEST: <path>`, and the main conversation starts the session ([../bob/resources/session-requests.md](../bob/resources/session-requests.md)). Say so with the verdict.
+
 **Done when** the entry is written and the caller has the verdict.
 
 ## Calibration
