@@ -73,7 +73,7 @@ For each phase in order (skip `eval-plan` unless `feature_profile.ai_driven` is 
 
 ## Build, Verify and Evals
 
-`build` runs one task at a time, each in a fresh sandbox holding only that task's context. When parallel build is on (`build.parallel.enabled`, or the user's yes at the build plan checkpoint), it instead runs `tasks.md`'s waves: one sub-agent per task, each in its own worktree and branch. Task PRs merge one at a time into the feature branch, and a single PR goes to `main` ([resources/parallel-build.md](resources/parallel-build.md)). Steps 4–6 below still apply, with verify also run after each wave. Serial build:
+`build` runs one task at a time, each in a fresh sandbox holding only that task's context. When parallel build is on (`build.parallel.enabled`, or the user's yes at the build plan checkpoint), it instead runs `tasks.md`'s waves: one sub-agent per task, each in its own worktree and branch. Task PRs merge one at a time into the feature branch, and a single PR goes to `main` ([resources/parallel-build.md](resources/parallel-build.md)). Sub-agents can't start sessions; they hand work that needs one back as a `SESSION_REQUEST:` brief, which this skill starts ([resources/session-requests.md](resources/session-requests.md)). Steps 4–6 below still apply, with verify also run after each wave. Serial build:
 
 1. **Next task**: the lowest-numbered `pending` task whose blockers are all `done` (or one the user picks from that frontier); record it as `phases.build.current_task`.
 2. **Run `bob-build`** for it. The DoD the user set for `build` applies to every task.
@@ -91,6 +91,7 @@ For each phase in order (skip `eval-plan` unless `feature_profile.ai_driven` is 
 | [resources/spike.md](resources/spike.md) | Starting a new feature (default lane), keep-or-throw, promotion |
 | [resources/economy.md](resources/economy.md) | Every run: tests, evidence, build targets, short sessions |
 | [resources/autonomy.md](resources/autonomy.md) | At setup, and at every gate when the mode isn't conservative |
+| [resources/session-requests.md](resources/session-requests.md) | When a sub-agent's result has a `SESSION_REQUEST:` line, or a sub-agent decides work needs its own session |
 | [resources/loops.md](resources/loops.md) | When CI, verify, a review or a design change triggers work and the mode isn't conservative |
 | [resources/retro.md](resources/retro.md) | When an iteration ends (merged, kept or thrown away), before the next starts |
 | [resources/metrics.md](resources/metrics.md) | When a phase starts or ends, a gate is asked or answered, a session starts on a feature, or a bug escapes |
