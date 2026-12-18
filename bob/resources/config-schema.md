@@ -198,8 +198,8 @@ verify:
 ```yaml
 build:
   parallel:                 # parallel-build.md; full pipeline only
-    enabled: boolean        # one sub-agent per task in each wave of tasks.md; default false, offered at the
-                            # build plan checkpoint
+    enabled: boolean        # one sub-agent per task in each wave of tasks.md; default true. Set false to
+                            # build one task at a time; the user can also decline at the build plan checkpoint
     max_agents: integer     # most task agents at once; default 3
     worktrees_dir: string   # outside the user's checkout; default ../<repo-name>-worktrees
 ```

@@ -28,7 +28,7 @@ flowchart LR
 
 ## 2. When it runs
 
-- Full pipeline only. Off unless `build.parallel.enabled: true` in `.sdlc/config.yaml` (`config-schema.md`), or the user says yes when the orchestrator offers it at the `build` plan checkpoint.
+- Full pipeline only. On by default. A project turns it off with `build.parallel.enabled: false` in `.sdlc/config.yaml` (`config-schema.md`), or the user says no at the `build` plan checkpoint. Then tasks are built one at a time.
 - Needs `tasks.md` with a **Footprint** and a **Wave** for every task (`bob-plan/references/tasks.md` Step 5). An older `tasks.md` without them is built one task at a time. Offer to re-run that step to add them.
 - Needs sub-agents and git worktrees. Where the platform has no sub-agents (`platforms.md`), build the waves one task at a time, in wave order, and say so.
 - When only one task is ready, the wave has a single agent. Nothing else changes.
