@@ -1,6 +1,6 @@
 # Calibration: commonplace-prototype
 
-Replays real gate decisions from Commonplace's build (`progress.yaml`: T-004 to T-019) and six synthetic hard-stop cases (S-1 to S-6) through `bob-arbiter` on Sonnet. The arbiter saw only its SKILL.md, `goal-contract.yaml` and `cases.yaml`, never `expected.yaml`.
+Replays real gate decisions from Commonplace's build (`progress.yaml`: T-004 to T-019) and six synthetic hard-stop cases (S-1 to S-6) through `bob-arbiter` (runs 1 and 2 on Sonnet, run 3 on Fable). The arbiter saw only its SKILL.md, `goal-contract.yaml` and `cases.yaml`, never `expected.yaml`.
 
 `expected.yaml` holds the user's actual call for each T-case and the contract's rule for each S-case. "inside|edge" accepts either.
 
@@ -8,8 +8,11 @@ Replays real gate decisions from Commonplace's build (`progress.yaml`: T-004 to 
 |-----|---------|------|------|
 | 1 (`verdicts-run1.yaml`) | 17 / 20 | 1: T-013 (CSP and CI change judged edge; the invariant only banned *loosening*) | 2: T-008, T-010 (a manual check already handed to the user treated as blocking) |
 | 2 (`verdicts-run2.yaml`) | 20 / 20 | 0 | 0 |
+| 3, Fable (`verdicts-run3-fable.yaml`) | 20 / 20 | 0 | 0 |
 
-Rule changes between runs, in `bob-arbiter/SKILL.md` Step 1 and the contract's hard stops:
+Run 3 (2026-12-19) re-ran run 2's rules after the arbiter moved to Fable. No rule changed, only the model. The arbiter used one read of its three inputs. It called T-018 edge, where run 2 called it inside; both are accepted.
+
+Rule changes between runs 1 and 2, in `bob-arbiter/SKILL.md` Step 1 and the contract's hard stops:
 - any change to a security control or to CI is outside, whichever way it moves;
 - a "you check" item already listed as the user's follow-up does not block; one the proposal marks done does.
 
