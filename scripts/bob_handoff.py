@@ -105,7 +105,8 @@ def has_definition_of_done(phase, record, config):
 
 def parallel_gaps(record, config):
     parallel = record.get("parallel") or {}
-    enabled = parallel.get("enabled", ((config.get("build") or {}).get("parallel") or {}).get("enabled"))
+    configured = ((config.get("build") or {}).get("parallel") or {}).get("enabled", True)  # on by default
+    enabled = parallel.get("enabled", configured)
     if not enabled:
         return []
     gaps = []

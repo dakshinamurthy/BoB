@@ -73,7 +73,7 @@ For each phase in order (skip `eval-plan` unless `feature_profile.ai_driven` is 
 
 ## Build, Verify and Evals
 
-`build` runs one task at a time, each in a fresh sandbox holding only that task's context. When parallel build is on (`build.parallel.enabled`, or the user's yes at the build plan checkpoint), it instead runs `tasks.md`'s waves: one sub-agent per task, each in its own worktree and branch. Task PRs merge one at a time into the feature branch, and a single PR goes to `main` ([resources/parallel-build.md](resources/parallel-build.md)). Follow-on work runs as sub-agents, not sessions. A sub-agent can't spawn one itself, so it hands the work back as a `TASK_REQUEST:` brief, and this skill spawns a fresh sub-agent for it ([resources/task-requests.md](resources/task-requests.md)). Steps 4–6 below still apply, with verify also run after each wave. Serial build:
+`build` runs one task at a time, each in a fresh sandbox holding only that task's context. Parallel build is on by default (unless `build.parallel.enabled: false`, or the user says no at the build plan checkpoint), and then it instead runs `tasks.md`'s waves: one sub-agent per task, each in its own worktree and branch. Task PRs merge one at a time into the feature branch, and a single PR goes to `main` ([resources/parallel-build.md](resources/parallel-build.md)). Follow-on work runs as sub-agents, not sessions. A sub-agent can't spawn one itself, so it hands the work back as a `TASK_REQUEST:` brief, and this skill spawns a fresh sub-agent for it ([resources/task-requests.md](resources/task-requests.md)). Steps 4–6 below still apply, with verify also run after each wave. Serial build:
 
 1. **Next task**: the lowest-numbered `pending` task whose blockers are all `done` (or one the user picks from that frontier); record it as `phases.build.current_task`.
 2. **Run `bob-build`** for it. The DoD the user set for `build` applies to every task.
@@ -101,7 +101,7 @@ For each phase in order (skip `eval-plan` unless `feature_profile.ai_driven` is 
 | [resources/events.md](resources/events.md) | Headless runs, writing an event, and showing the digest at the start of a session |
 | [resources/deferrable-phases.md](resources/deferrable-phases.md) | Before `security`, `eval-plan`, `verify` or `review`; after `build`; before `ship` |
 | [resources/guard.md](resources/guard.md) | After each task's checks, in the merge queue, and before `review`: bypass and drift flags |
-| [resources/parallel-build.md](resources/parallel-build.md) | At the build plan checkpoint when parallel build is on or offered, and throughout a parallel `build` |
+| [resources/parallel-build.md](resources/parallel-build.md) | At every build plan checkpoint, unless parallel build is turned off, and throughout a parallel `build` |
 | [resources/preflight.md](resources/preflight.md) | Before `design`, `build` and `ship` |
 | [resources/sandboxes.md](resources/sandboxes.md) | Packaging a sandbox prompt |
 | [resources/end-of-phase.md](resources/end-of-phase.md) | After every approval |

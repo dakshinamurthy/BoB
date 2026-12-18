@@ -204,7 +204,7 @@ A new feature starts as a **spike** unless you ask for the full pipeline: an HTM
 | Fix a reported bug (no side effects) | `bob-fix` |
 | Come back to a project after a break, or see what several agents left | `bob-status` |
 | Bring a branch up to date, or resolve merge conflicts | `bob-merge` |
-| Build independent tasks side by side | `bob` with `build.parallel.enabled: true` ([parallel-build.md](bob/resources/parallel-build.md)) |
+| Build independent tasks side by side | `bob`, on by default; `build.parallel.enabled: false` turns it off ([parallel-build.md](bob/resources/parallel-build.md)) |
 | Let agents decide inside the feature's goals | `bob-arbiter` + `goal-contract.yaml` |
 | Open PRs (and GitHub issues) | `bob-ship` |
 | Stress-test any plan | `bob-grill` |

@@ -93,12 +93,19 @@ class HandoffTest(unittest.TestCase):
 
     def test_parallel_build_needs_push_answer_and_wave_approval(self):
         progress = ready_progress()
-        progress["phases"]["build"]["parallel"] = {"enabled": True}
+        progress["phases"]["build"]["parallel"] = {}  # on by default, so its questions still apply
         self.write("notes/progress.yaml", progress)
         gaps = self.gaps()
         self.assertEqual(len(gaps), 2)
         self.assertIn("push_approved", gaps[0])
         self.assertIn("waves_approved", gaps[1])
+
+    def test_parallel_build_turned_off_in_config(self):
+        progress = ready_progress()
+        progress["phases"]["build"]["parallel"] = None
+        self.write("notes/progress.yaml", progress)
+        self.write("config.yaml", {**READY_CONFIG, "build": {"parallel": {"enabled": False}}})
+        self.assertEqual(self.gaps(), [])
 
     def test_unknown_ai_profile_keeps_eval_plan(self):
         progress = ready_progress()
