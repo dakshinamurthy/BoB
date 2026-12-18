@@ -22,6 +22,7 @@ invariants:                    # must hold after every change; a change that bre
 budgets:                       # spending past any limit is "outside"
   attempts_per_loop: 2         # failed attempts before a loop escalates
   files_per_change: 10
+  task_request_depth: 2         # sub-agents spawned from a sub-agent's TASK_REQUEST, chained
   tokens_per_feature: 2000000
   wall_clock_hours: 8
 
