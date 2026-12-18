@@ -92,6 +92,7 @@ For each phase in order (skip `eval-plan` unless `feature_profile.ai_driven` is 
 | [resources/economy.md](resources/economy.md) | Every run: tests, evidence, build targets, short sessions |
 | [resources/autonomy.md](resources/autonomy.md) | At setup, and at every gate when the mode isn't conservative |
 | [resources/task-requests.md](resources/task-requests.md) | When a sub-agent's result has a `TASK_REQUEST:` line, or a sub-agent finds follow-on work |
+| [resources/unattended.md](resources/unattended.md) | Before starting any unattended or overnight run: the handoff check |
 | [resources/loops.md](resources/loops.md) | When CI, verify, a review or a design change triggers work and the mode isn't conservative |
 | [resources/retro.md](resources/retro.md) | When an iteration ends (merged, kept or thrown away), before the next starts |
 | [resources/metrics.md](resources/metrics.md) | When a phase starts or ends, a gate is asked or answered, a session starts on a feature, or a bug escapes |

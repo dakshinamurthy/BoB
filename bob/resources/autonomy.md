@@ -73,6 +73,6 @@ These always go to the user, in every mode:
 ## 5. Interacting with other rules
 
 - **Deferrable phases**: in moderate and aggressive modes, the run/defer/skip answer follows `phase_policy:` when set; otherwise moderate asks, and aggressive runs the phase.
-- **Headless runs** (`definition-of-done.md`, "Running without a user"): a delegated gate is answered by the mode; a §4 gate leaves the phase waiting for the user.
+- **Headless runs** (`definition-of-done.md`, "Running without a user"): a delegated gate is answered by the mode; a §4 gate leaves the phase waiting for the user. Before an unattended run, the handoff check (`unattended.md`) makes sure every §4 gate it can foresee is already answered.
 - **Spike lane**: prototype sign-off and keep-or-throw are never delegated (`spike.md` §7).
 - **Stopping**: the user can say "stop" or switch to conservative at any time; the orchestrator finishes the current step's record and waits.

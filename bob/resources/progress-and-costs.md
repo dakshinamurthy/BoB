@@ -72,7 +72,7 @@ Notes on particular keys:
 
 - **`conversation_artifact`**: leave the key out entirely when `conversation_capture.enabled` is false. Don't set it to `null`; its absence is how a run shows capture was off.
 - **`phases.build.parallel`**: `null` for a serial build; a parallel build fills it in (`parallel-build.md` §9).
-- **`autonomy_log`** and **`loops`** sit at the top level beside `phases` when they're used. `autonomy_log` is a list with one entry per delegated decision, in the shape `bob-arbiter/SKILL.md` Step 4 gives; set `answered: <timestamp>` once the user decides an `outside` verdict. `loops` maps each loop's ID to its record (`loops.md` §4). `task_requests` lists each brief a sub-agent handed back, with its path, branch, depth and status (`pending`, `running`, `done`, `outside`) (`task-requests.md` §2).
+- **`autonomy_log`** and **`loops`** sit at the top level beside `phases` when they're used. `autonomy_log` is a list with one entry per delegated decision, in the shape `bob-arbiter/SKILL.md` Step 4 gives; set `answered: <timestamp>` once the user decides an `outside` verdict. `loops` maps each loop's ID to its record (`loops.md` §4). `task_requests` lists each brief a sub-agent handed back, with its path, branch, depth and status (`pending`, `running`, `done`, `outside`) (`task-requests.md` §2). `unattended` holds the latest unattended run's `started_at` and `until` phase (`unattended.md`).
 
 ## After particular phases
 

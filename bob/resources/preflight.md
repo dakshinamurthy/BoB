@@ -18,4 +18,5 @@ Run before launching each phase (Phase Loop step 3 in `../SKILL.md`). Each bulle
   2. If `ship` (issues) ran, PR titles and bodies use the task issue numbers; if it was skipped, they use the `T-NNN` IDs. Either is fine; no prompt needed.
   3. Run every check in `bob-ship/references/preflight.md` (`gh` installed and signed in, `origin` remotes, clean working trees, feature branch reachable, target fresh, no duplicate sub-branches). Any failure stops here and tells the user which check failed.
   4. This phase is **orchestrator-driven**, not sandbox-delegated. The orchestrator executes `bob-ship/references/open-prs.md` step-by-step using its own shell and GitHub tools (see `platforms.md`). Do NOT spawn a subagent for it.
+- **Before an unattended run** (overnight or headless, from any phase): run the handoff check in `unattended.md`. Don't start the run until it prints `ready`.
 - For every other phase, this step is a no-op.
