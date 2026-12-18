@@ -7,7 +7,7 @@ description: Judges one proposed agent decision against the feature's goal contr
 
 **Goal:** the user is asked only about decisions that leave the feature's goals. Every other decision proceeds, with a recorded verdict that cites the contract.
 
-The arbiter judges; it never does the work it judges. Run it on a **different model** from the agent that proposed the decision (the worker is usually Opus, so the arbiter runs on Sonnet), in a sandbox that receives only the inputs below. Its verdict replaces the "clear call" checks of `bob/resources/autonomy.md` §2; the §4 gates stay with the user whatever it says.
+The arbiter judges; it never does the work it judges. Run it on a **different model** from the agent that proposed the decision (the worker is usually Opus, so the arbiter runs on Fable; user, 2026-12-10), in a sandbox that receives only the inputs below. Its verdict replaces the "clear call" checks of `bob/resources/autonomy.md` §2; the §4 gates stay with the user whatever it says.
 
 ## Inputs
 
