@@ -37,7 +37,7 @@ flowchart LR
 
 1. Create the feature branch as usual (`source-control.md` Stage 2). It is the **integration branch**: every task PR targets it.
 2. Ask once, for the whole build: may BoB push task branches and the feature branch, and open task PRs into the feature branch? Record the answer in `progress.yaml.build.parallel.push_approved`. With no, or no `pr:` block, task branches merge into the feature branch locally, with the same queue rules (§6).
-3. Show the waves: which tasks run together, the contract tasks that run alone, and the concurrency cap (`max_agents`, default 3). Ask for approval at the build plan checkpoint.
+3. Show the waves: which tasks run together, the contract tasks that run alone, and the concurrency cap (`max_agents`, default 3). Ask for approval at the build plan checkpoint, and record it as `progress.yaml.build.parallel.waves_approved: true`.
 
 **Done when** the feature branch exists, the push answer is recorded and the user approved the waves.
 
@@ -104,6 +104,7 @@ parallel:
   enabled: true
   max_agents: 3
   push_approved: true
+  waves_approved: true
   waves:
     - id: 1
       tasks: [T-001]              # contract or tracer task, alone
