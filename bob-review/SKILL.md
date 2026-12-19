@@ -5,7 +5,7 @@ description: Reviews a feature's code and tests against its spec, design, test p
 
 # Code review
 
-Checks the code an agent wrote against what was agreed: the spec, the design, the test plan and the tasks. It runs on the review model the user chose, a different one from the one that wrote the code, so it doesn't share the writer's blind spots.
+Checks the code an agent wrote against what was agreed: the spec, the design, the test plan and the tasks. It runs on the review model (Opus 5.5 unless the user chose another), a different one from the one that wrote the code, so it doesn't share the writer's blind spots.
 
 **Two modes.** *Feature mode* (the steps below) reviews the whole feature branch as a pipeline phase. *PR mode* reviews an open pull request, or only the commits since the last recorded review, and can post the result to it; when the user names a PR or asks to review one, follow [references/pr-mode.md](references/pr-mode.md) instead.
 
@@ -20,7 +20,7 @@ Follow `templates/phase-contract.md` in BoB: the user's definition of done, the 
 - The files the feature changed (the feature-branch diff in each non-skipped repo), grouped by stack
 - The latest `verify/<run-id>/report.md`: review only a build whose CI, launch and smoke-flow gates are green or whose red gate the user accepted; otherwise say so in the verdict
 - AI features only: `golden-data.{md,json}`, `evals/eval-plan.md`, `evals/eval-report.md`
-- `.sdlc/config.yaml` with `models.review` set: the review runs on a different model from the one that wrote the code; if it's unset, ask the user which model to use
+- `.sdlc/config.yaml` `models.review` (default `claude-opus-5-5`): the review runs on a different model from the one that wrote the code
 
 ## Stacks
 
@@ -30,7 +30,7 @@ Beyond the phase contract's stack rules: group the changed files by the stack wh
 
 ### Step 1: Set up the review
 
-Confirm `models.review` (ask the user if it's unset) and that it differs from the model that wrote the code. Read the artifacts in Inputs; from `security-review.md`, note every Critical, High and Medium finding, since each must be addressed by code or a test.
+Confirm `models.review` (default `claude-opus-5-5`) and that it differs from the model that wrote the code. Read the artifacts in Inputs; from `security-review.md`, note every Critical, High and Medium finding, since each must be addressed by code or a test.
 
 **Done when** the review model is fixed and you have the list of security findings the code must answer.
 
