@@ -163,9 +163,11 @@ pr:                         # leave out to skip planning and opening PRs
 ```yaml
 models:
   thinking: string          # spec, design, plan and PR planning; default the session's model
-  generation: string        # build; default the thinking model
-  review: string            # security, review and meta-review. Unset: asked at review time. Must differ from
-                            # generation unless the user waives that in words (review-phases.md).
+  generation: string        # build, verify and status; default claude-sonnet-5-5 at medium effort. Sonnet 5.5
+                            # leads Opus 5.5 on agentic coding benchmarks at half the price (user, 2026-12-19);
+                            # trial it on the next feature before trusting it.
+  review: string            # security, review, meta-review and eval judge; default claude-opus-5-5. Must differ
+                            # from generation unless the user waives that in words (review-phases.md).
 ```
 
 ## Verifying the prototype
