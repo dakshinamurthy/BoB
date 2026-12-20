@@ -42,7 +42,7 @@ Each skill's `manifest.json` is its contract: what it reads (`inputs`), writes (
 
 ## Setup
 
-0. **Mode**: read `autonomy.mode` (conservative, moderate or aggressive; default conservative) and tell the user which gates it will answer for them ([resources/autonomy.md](resources/autonomy.md)). In moderate or aggressive mode, offer to collect every phase's definition of done now, since no mode can set one. Run `bob-status` and show its first next steps, so a return after a break starts from the whole project; then, if the feature has a `digest.md` newer than the last session, show it ([resources/events.md](resources/events.md) §3).
+0. **Mode**: read `autonomy.mode` (conservative, moderate or aggressive; default conservative) and tell the user which gates it will answer for them ([resources/autonomy.md](resources/autonomy.md)). In moderate or aggressive mode, offer to collect every phase's definition of done now, since no mode can set one. Run `bob-status` and show its first next steps, so a return after a break starts from the whole project; then, if the feature has a `digest.md` newer than the last session, show it ([resources/events.md](resources/events.md) §3), then the latest night report's brief, if there is one newer ([resources/night-report.md](resources/night-report.md)).
 1. **Project**: the cwd when it has `.sdlc/config.yaml`; otherwise create the config with the user from [resources/config-schema.md](resources/config-schema.md).
 2. **BoB path**: `bob.module_path`; skills and templates resolve from there ([resources/paths.md](resources/paths.md)).
 3. **Lane**: offer the spike lane as the default; run the full pipeline when the user asks for it or is promoting a kept spike. A spike follows [resources/spike.md](resources/spike.md) from here instead of the steps below.
@@ -93,6 +93,7 @@ For each phase in order (skip `eval-plan` unless `feature_profile.ai_driven` is 
 | [resources/autonomy.md](resources/autonomy.md) | At setup, and at every gate when the mode isn't conservative |
 | [resources/task-requests.md](resources/task-requests.md) | When a sub-agent's result has a `TASK_REQUEST:` line, or a sub-agent finds follow-on work |
 | [resources/unattended.md](resources/unattended.md) | Before starting any unattended or overnight run: the handoff check |
+| [resources/night-report.md](resources/night-report.md) | After an unattended run, and at the start of the next session: the brief on where the feature stands and what to decide, and the detail behind it |
 | [resources/loops.md](resources/loops.md) | When CI, verify, a review or a design change triggers work and the mode isn't conservative |
 | [resources/retro.md](resources/retro.md) | When an iteration ends (merged, kept or thrown away), before the next starts |
 | [resources/metrics.md](resources/metrics.md) | When a phase starts or ends, a gate is asked or answered, a session starts on a feature, or a bug escapes |

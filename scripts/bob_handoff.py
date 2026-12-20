@@ -61,9 +61,15 @@ def phases_to_run(progress, until):
     """The phases from the first unfinished one through `until`, without eval-plan when the feature isn't AI."""
     phases = progress.get("phases") or {}
     ai_driven = (progress.get("feature_profile") or {}).get("ai_driven")
+    started = [i for i, phase in enumerate(PIPELINE) if status(phases, phase) != "pending"]
+    furthest = max(started, default=-1)
     remaining = []
-    for phase in PIPELINE[: PIPELINE.index(until) + 1]:
+    for index, phase in enumerate(PIPELINE[: PIPELINE.index(until) + 1]):
         if phase == "eval-plan" and ai_driven is False:
+            continue
+        # A phase with no entry before one already under way was never on this feature's route
+        # (an older record with no prototype, say), so the run won't reach it.
+        if phase not in phases and index < furthest:
             continue
         if status(phases, phase) not in FINISHED:
             remaining.append(phase)

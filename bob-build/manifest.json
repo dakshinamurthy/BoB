@@ -28,7 +28,8 @@
       "outputs": [
         "tests and source code in the project",
         "task status and Files changed in tasks.md",
-        "docs/architecture.md (the design's Architecture Changes, as code lands)"
+        "docs/architecture.md (the design's Architecture Changes, as code lands)",
+        "task report in {artifact_dir}/{feature-slug}/runs/<run-id>/T-NNN.md (headless runs)"
       ]
     }
   ]

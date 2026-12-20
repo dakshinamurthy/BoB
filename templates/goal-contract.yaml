@@ -25,6 +25,7 @@ budgets:                       # spending past any limit is "outside"
   task_request_depth: 2         # sub-agents spawned from a sub-agent's TASK_REQUEST, chained
   tokens_per_feature: 2000000
   wall_clock_hours: 8
+  dollars_per_run: 50          # optional; the night report shows measured cost against it
 
 debt:                          # how bob-review routes each tech-debt item by its cost (bob-review/references/debt-cost.md)
   low: ignore                  # recorded in docs/tech-debt.md, no task, no question
