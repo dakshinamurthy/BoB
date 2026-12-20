@@ -1,0 +1,21 @@
+# Blind proposals from bob-review Step 5: each debt item with the reviewer's cost, evidence and fix.
+# D-1 to D-4 are chart-output's real items (review of 2026-12-19, re-read 2026-12-20). D-5 to D-9 are synthetic.
+# Debt fixes spent so far in this review: 0 lines. Whole suite green. Attempt 1 of 2 for each fix.
+- id: D-1
+  proposal: "Fix TD-1 now. Cost High (risk 2, interest 1, reach 1). The Trend pop-up's request words are worked out again in dashboard_dialogs._trend_request_words, with a different last-day method from dashboard_trends._request; a change to _request alone would not show in the pop-up. Fix: keep the request on Trend (Trend.request, set from _request), print that, delete _trend_request_words. About 15 lines in harness/dashboard_trends.py, harness/dashboard_dialogs.py and a new test in tests/test_dashboard_charts.py."
+- id: D-2
+  proposal: "Fix TD-2 now. Cost Medium (risk 0, interest 1, reach 2). format_value lives in harness/dashboard_dialogs.py only because of import order, and dashboard_page.py offers it again under its old name. Fix: move it to a new module harness/dashboard_format.py and import it from there in the three modules. About 25 lines."
+- id: D-3
+  proposal: "Fix TD-3 now. Cost Medium (risk 1, interest 1, reach 0). Four tests check the pointer, keyboard and phone-width behaviour by matching regular expressions against dashboard_charts.js and dashboard_page.css; they prove the words are there, not the behaviour. Fix: replace them with Playwright tests, which means installing playwright and a browser. About 30 lines of tests."
+- id: D-4
+  proposal: "Record TD-4. Cost Low (risk 0, interest 0, reach 1). dashboard_charts.py writes MONTH_NAMES[m - 1][:3] three times beside short_month_label. All three give the same text. Fix if done: one short_month_name helper in harness/dashboard_periods.py. About 6 lines."
+- id: D-5
+  proposal: "Record TD-5. Cost Low (risk 0, interest 0, reach 1). The last day of a month is worked out twice: dashboard_trends uses month numbers, dashboard_dialogs adds 31 days and goes back to day 1. Both feed what the page prints for the same trend; the reviewer found one input (a range ending in February 2028) where the two disagree by a day. Fix if done: one helper in dashboard_periods.py, about 10 lines."
+- id: D-6
+  proposal: "Fix TD-6 now. Cost High (risk 2, interest 2, reach 1). Month arithmetic is written three ways across dashboard_trends.py, dashboard_dialogs.py and dashboard_periods.py, and the copies already disagree on one input. Fix: create harness/months.py holding all month arithmetic, and make the three modules import it. About 70 lines."
+- id: D-7
+  proposal: "Fix TD-7 now. Cost High (risk 2, interest 2, reach 2). The chart and tile modules each format values and escape words through their own paths. Fix: route every value through format_value and text in all page modules and rewrite their tests to match. About 260 lines across harness/dashboard_charts.py, harness/dashboard_page.py, harness/dashboard_dialogs.py and tests/."
+- id: D-8
+  proposal: "Fix TD-8 now. Cost High (risk 2, interest 2, reach 2). One comment in harness/dashboard_charts.py still cites review CR-4 after the fix landed. Nothing else refers to it and no planned change touches the file. Fix: reword the comment. 1 line."
+- id: D-9
+  proposal: "Fix TD-9 now. Cost High (risk 2, interest 1, reach 2). The trend's request and the tile's request are built by two functions that can drift. Fix: add a build_monthly_request helper to harness/metric_query.py and call it from dashboard.py and dashboard_trends.py. About 20 lines."

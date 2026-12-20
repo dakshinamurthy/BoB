@@ -119,3 +119,16 @@ Any of these is a Critical finding:
 - Every event, metric and alert the design puts in the MVP is in place, with the properties it names.
 - Every `N-` rule in the spec's Must Not table still holds; name the test or diff evidence for each.
 - Nothing was added that the design doesn't put in the MVP: no extra integration, dependency, event, dashboard or alert.
+
+### 5j: The debt this change adds
+
+Each item here is also listed in the review's **Tech debt** section (Step 5). Use the list of existing names from Step 2.
+
+- **Written again**: a function, constant or helper that already exists outside the diff (same job, another name or file). **Minor**; **Major** when the two copies can give different answers for the same input (two readers of one source, two formulas for one value).
+- **Built twice in the change itself**: one rule worked out in two places, even when the results agree today.
+- **Bent around a limit**: code shaped by a test, an import order or a line limit rather than by its job (a call made through a module so a test's stub won't see it; a function kept in the wrong module because of an import cycle, offered again under its old name).
+- **Kept after its replacement landed**: a fallback, an old path or a flag the change made unnecessary.
+- **Data in code that changes over time**: prices, limits, lists of names that belong in configuration or a data file.
+- **Rules with no evidence**: thresholds or judgement rules (what to flag, what counts as risky) with no test against real cases.
+- **Close to a limit**: a file within 10% of a readable-code limit, so the next change must split it (note it, with the file).
+- **Settled late**: a file rewritten three or more times on the feature branch (`git log --follow` on the branch), a sign its design isn't settled.

@@ -17,5 +17,5 @@ These use `models.review` to provide an independent review perspective. It must 
 1. Read `models.review` from config (default `claude-opus-5-5`). Apply the different-model rule above.
 2. Gather all prior artifacts plus the feature's changed source and test files (the feature-branch diff in each non-skipped repo). Run the guard on that diff (`guard.md` §2) and pass its flags to the reviewer.
 3. Launch a sandboxed subagent with `bob-review` SKILL.md and all context.
-4. The subagent runs **read-only** (see `platforms.md`) using the review model. The reviewer MUST consult `security-review.md` and explicitly call out security findings (traditional + AI / LLM) in its report (see `bob-review` Step 4 / Step 5).
+4. The subagent runs **read-only** (see `platforms.md`) using the review model. The reviewer MUST consult `security-review.md` and explicitly call out security findings (traditional + AI / LLM) in its report (see `bob-review` Step 4 / Step 6).
 5. Present the verdict and findings. If "Request Changes" or "Block", the user may re-run `build` for the affected tasks.

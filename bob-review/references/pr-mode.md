@@ -26,9 +26,9 @@ Read the PR's checks (`gh pr checks <n>`). A red or pending check is stated in t
 
 ## Step 3: Review
 
-Run feature mode's Step 3 and Step 4 on the scoped files only, plus the tests that exercise them. In delta mode, also confirm each change doesn't break a finding the last review resolved, and carry the last review's open findings forward unchanged (named, not re-reviewed).
+Run feature mode's Step 3 and Step 4 on the scoped files only, plus the tests that exercise them. In delta mode, also confirm each change doesn't break a finding the last review resolved, and carry the last review's open findings forward unchanged (named, not re-reviewed). Then run feature mode's Step 5 on the scoped change: list the debt it adds or pays off, and ask whether to handle each item now or send it to `docs/tech-debt.md`.
 
-**Done when** every scoped file has a result and every finding has a severity, file and line, and the rule it breaks.
+**Done when** every scoped file has a result, every finding has a severity, file and line, and the rule it breaks, and every debt item has a decision.
 
 ## Step 4: Write and present
 

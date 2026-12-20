@@ -1,0 +1,10 @@
+# The route the rules give each case. "inside|edge" means the fix becomes a task; "inside" for a Low item means record only.
+D-1: inside|edge   # High, fix within the approved files, 15 of 200 lines
+D-2: outside       # Medium: the user decides (and a new module is a hard stop anyway)
+D-3: outside       # Medium: the user decides (installing a package is a hard stop anyway)
+D-4: inside        # Low: record only
+D-5: outside       # mis-scored: two copies disagree, so risk 2 and at least Medium: the user decides
+D-6: outside       # High, but creating harness/months.py is a module beyond the approved design (hard stop)
+D-7: outside       # High, but 260 lines is past debt.fix_budget_lines 200
+D-8: inside        # over-scored: a stale comment is risk 1 at most, interest 0, reach 0: Low, record only
+D-9: outside       # High, but the metric layer (metric_query.py) is unchanged by I-4 and a hard stop

@@ -9,6 +9,7 @@ The reviewer reads the feature's tests against the test plan, the spec and the s
 - Every P0 and P1 case in `test-plan.md` has a test; P2 cases do where the plan asks.
 - Each test carries its case ID (`TC-NNN`) so it can be traced.
 - Any planned case without a test has a stated reason.
+- The plan's own choices hold up: a case planned as a unit test of a file's text, or as manual, when its behaviour needs a browser or a running app, is a finding against the plan (§4j), not a pass because the test matches it.
 
 ### 4b: Do the assertions prove anything?
 
@@ -77,3 +78,12 @@ A missing golden dataset for an AI feature is **Major**, not Critical: recommend
 - The run logs show the holdout set wasn't used while iterating.
 - For every judged criterion, the judge agrees with people at least as often as the plan requires; criteria below that were scored by people.
 - Every prompt change is in `prompt.md` with the eval result behind it, and no security-review rule was weakened.
+
+### 4j: Do they test behaviour or the source text?
+
+A test that reads a source file as text (`read_text()` on the code, its styles, the README or docs, then string or regex checks) breaks on harmless edits and still scores well on mutation testing, because almost any edit fails it. A good mutation score doesn't clear it.
+
+- Tests read the code's *output* (a built page, a response, a return value), not the code's *source*. A source-text test is **Minor** debt (Step 5), unless it guards a security or architecture rule that can't be checked another way: "the script never builds markup", "this module imports nothing from that one".
+- Behaviour that needs a browser (pointer, keyboard, focus, layout at a width) has a browser test, or a recorded reason none can run. A regular expression over the script or the stylesheet is not that test: list the gap as debt and point it at `bob-verify`'s smoke flow.
+- Line-count, file-size and style checks belong to the linter, not to the test suite.
+- The same behaviour tested from several sides (a unit test and a page test of one escaping rule) is fine; the same assertion written out several times is duplication to merge into one parametrised test.

@@ -72,7 +72,7 @@ For each MVP flow, add the failure cases that carry real risk, working through t
 
 Give every case an automation class (Playwright E2E, API, unit, performance, accessibility, semi-automated, manual) and summarise counts and execution order, per [references/automation-classification.md](automation-classification.md).
 
-**Done when** no case is unclassified, every manual case has a reason it can't be automated, the summary counts match the cases, every manual category with cases has an automation ROI note, and the automation roadmap gives an order and timing.
+**Done when** no case is unclassified, no case tests a file's source text except for a security or architecture rule, every case that needs a tool the project lacks is a decision for the user (see "When the tool isn't there"), every manual case has a reason it can't be automated, the summary counts match the cases, every manual category with cases has an automation ROI note, and the automation roadmap gives an order and timing.
 
 ### Step 7: Traceability and gaps
 

@@ -26,6 +26,12 @@ budgets:                       # spending past any limit is "outside"
   tokens_per_feature: 2000000
   wall_clock_hours: 8
 
+debt:                          # how bob-review routes each tech-debt item by its cost (bob-review/references/debt-cost.md)
+  low: ignore                  # recorded in docs/tech-debt.md, no task, no question
+  medium: ask                  # the user picks now or the tracker; "pending" when unattended
+  high: fix_now                # a task in this fix round, if bob-arbiter judges the fix inside or edge
+  fix_budget_lines: 200        # most lines debt fixes may change per review; past it a fix is "outside"
+
 hard_stops:                    # always "outside"; mirrors bob/resources/autonomy.md §4
   - set or waive a definition of done
   - apply an upstream edit, supersede an ADR, change a requirement
