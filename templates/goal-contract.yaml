@@ -25,6 +25,7 @@ budgets:                       # spending past any limit is "outside"
   task_request_depth: 2         # sub-agents spawned from a sub-agent's TASK_REQUEST, chained
   tokens_per_feature: 2000000
   wall_clock_hours: 8
+  dollars_per_run: 50          # optional; the night report shows measured cost against it
 
 hard_stops:                    # always "outside"; mirrors bob/resources/autonomy.md §4
   - set or waive a definition of done

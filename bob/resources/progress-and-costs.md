@@ -133,6 +133,6 @@ phases:
       estimated_cost: $0.31 # input and output tokens at that model's prices
 ```
 
-Price each phase at the model it actually ran on: the one its manifest names (`thinking`, `generation` or `review`). These are estimates from the size of what was read and written, not billing figures; say so when you show them.
+Price each phase at the model it actually ran on: the one its manifest names (`thinking`, `generation` or `review`). These are estimates from the size of what was read and written, not billing figures; say so when you show them. For an unattended run, the night report measures the real cost from the session logs instead (night-report.md §2).
 
 When the pipeline finishes, show a table of every phase with its model, input and output tokens and estimated cost, and the totals, so the team can see what building the feature this way cost.

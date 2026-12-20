@@ -121,6 +121,14 @@ class HandoffTest(unittest.TestCase):
         self.write("notes/progress.yaml", {"lane": "spike"})
         self.assertIn("spike lane", self.gaps()[0])
 
+    def test_phase_absent_before_one_under_way_is_off_the_route(self):
+        progress = ready_progress()
+        del progress["phases"]["prototype"]
+        self.write("notes/progress.yaml", progress)
+        self.assertEqual(self.gaps(), [])
+        self.write("notes/progress.yaml", {"phases": {}})
+        self.assertIn("prototype: sign-off", " ".join(self.gaps()))
+
     def test_cli_exit_codes(self):
         script = os.path.join(SCRIPTS, "bob-handoff.py")
         args = [sys.executable, script, "--project", self.project, "--feature", "notes"]

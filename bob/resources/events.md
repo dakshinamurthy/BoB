@@ -34,6 +34,7 @@ The runner is the orchestrator in a headless run (`autonomy.md` §5), started on
 1. Collect: `python3 scripts/bob-events.py collect --feature-dir <dir> --repo <owner/name> --pr <n>`.
 2. For each `open` red event, oldest first, mark it `handled` with the loop id and start that loop (`loops.md` §1). When the loop breaks or the arbiter answers outside, mark it `escalated`. `collect` records green events as `ignored` already.
 3. Write the digest: `python3 scripts/bob-events.py digest --feature-dir <dir>`.
+4. On the run's last pass, write the night report: `python3 scripts/bob-night-report.py --feature-dir <dir> --repo <path>` (`night-report.md`).
 
 `collect` reads every check on the PR, required or not, and stops adding events once the PR is merged or closed because its head commit no longer changes. One loop runs at a time per feature, so two loops never edit the same files. A run that finds no open event only writes the digest.
 

@@ -104,6 +104,8 @@ Open TODOs: <file:line> — <what needs verifying>
 Next on the frontier: T-NNN, T-NNN
 ```
 
+In a headless run (`progress.yaml.unattended` is set), also save this report to `{artifact_dir}/{feature-slug}/runs/<unattended.run_id>/T-NNN.md`. Nobody reads the chat overnight; the night report reads this file, and a ticked criterion with no evidence here shows as an unverified claim (`bob/resources/night-report.md`).
+
 **Done when** `tasks.md` shows the task's status, ticked criteria and **Files changed**, `docs/architecture.md` matches the code this task added, and the report above is given to the user.
 
 ## Rules

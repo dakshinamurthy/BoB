@@ -27,4 +27,8 @@ A deferred phase needs no definition of done; it is collected when the phase run
 
 Some gates only show up during the run: a red verify accepted, a Critical or High security finding, an upstream edit, an arbiter **outside** verdict. Each one stops only its own task or phase, as the stop rules say (`parallel-build.md` §7), and is listed in the morning digest. The check also can't keep the machine awake or prevent a usage limit. Start the run where it can last the night.
 
-**Done when** the check prints `ready`, and the run's start time and `--until` phase are recorded in `progress.yaml.unattended` (`started_at`, `until`).
+**Done when** the check prints `ready`, and the run's start time, id and `--until` phase are recorded in `progress.yaml.unattended` (`started_at`, `run_id` as `YYYYMMDD-HHMM` of the start, `until`).
+
+## 3. In the morning
+
+When the run ends, write the night report (`night-report.md`): a one-screen brief on where the feature stands and what to decide, and the detail behind it. Record `unattended.ended_at` and `ended_because` first, so the report covers the run and nothing after it.
