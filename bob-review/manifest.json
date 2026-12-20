@@ -2,7 +2,7 @@
   "capabilities": [
     {
       "name": "review",
-      "description": "Independent review of the feature's tests and code on a different model: correctness, test quality, security, scope, evals and verification status.",
+      "description": "Independent review of the feature's tests and code on a different model: correctness, test quality, security, scope, evals and verification status, and the tech debt the change adds, each item handled now or sent to the tracker.",
       "after": [
         "verify"
       ],
@@ -24,10 +24,12 @@
         "the feature-branch diff",
         "the latest verify report",
         "golden-data.*, evals/eval-plan.md, evals/eval-report.md, prompt.md (AI features)",
-        "docs/architecture.md and docs/adr/* (project-wide architecture records)"
+        "docs/architecture.md and docs/adr/* (project-wide architecture records)",
+        "docs/tech-debt.md (project-wide debt register, when it exists)"
       ],
       "outputs": [
-        "{artifact_dir}/{feature-slug}/review-code.md"
+        "{artifact_dir}/{feature-slug}/review-code.md",
+        "docs/tech-debt.md (items sent to the tracker, or pending after an unattended run)"
       ]
     }
   ]

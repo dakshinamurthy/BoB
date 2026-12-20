@@ -58,6 +58,16 @@ A sub-agent or sandbox can't act where it is on a proposal to **run follow-on wo
 
 **Done when** the entry is written and the caller has the verdict.
 
+## Debt items from the review
+
+`bob-review` Step 5 sends each tech-debt item as a proposal with its cost (Low, Medium, High), the evidence for it, and its fix size. Check the cost first: if the evidence doesn't support the level (the rules are in `bob-review/references/debt-cost.md`), re-score it and say why. Then route it by the contract's `debt` policy (defaults: low `ignore`, medium `ask`, high `fix_now`):
+
+- **ignore**: verdict **inside**, action "record only". Nothing is built.
+- **ask**: verdict **outside**, so the user decides now or the tracker. This is the policy, not a judgment on the fix.
+- **fix_now**: run Steps 1 to 3 on the fix itself. Its lines count against `debt.fix_budget_lines` as well as the other budgets. **Inside** or **edge**: it becomes a task. **Outside**: it goes to the user.
+
+A contract with no `debt` block uses the defaults. Record each verdict in Step 4 with `source: review debt TD-N`.
+
 ## Calibration
 
 A verdict is only as good as its record against the user's own calls. Before trusting unattended runs, replay recorded decisions and require no false **inside** or **edge** on a case the user had to decide. The replay set and its results are in [the Commonplace calibration](calibration/commonplace-prototype/README.md); re-run it after any change to these rules, and add each new feature's `autonomy_log` to it.

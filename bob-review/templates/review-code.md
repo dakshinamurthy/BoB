@@ -25,6 +25,16 @@ Severities:
 - **Minor**: worth fixing. Style, a small improvement, a gap in the docs.
 - **Nit**: optional. Taste.
 
+## Tech debt
+
+*Code that works and passes its tests but will cost the next change (Step 5). It doesn't change the verdict on its own. Cost and routing: `references/debt-cost.md`.*
+
+| ID | Kind | Where | Why it will cost later | What retires it | Cost (risk/interest/reach) | Fix size | Route |
+|---|---|---|---|---|---|---|---|
+| TD-1 | *written again / built twice / bent around a limit / kept after replacement / data in code / no evidence / source-text test / missing browser test / close to a limit / accepted finding* | *`harness/x.py:40`* | *<what breaks or slows down>* | *<the change that removes it>* | *Medium (1/1/1)* | *~12 lines* | *Ignored (low) / Asked: now (T-NNN) or tracker / Fixed now (T-NNN, arbiter inside) / Pending* |
+
+Debt register `docs/tech-debt.md`: *N* open before this review, *+A* added, *−C* closed, *M* open now.
+
 ## Coverage
 
 ### Requirements

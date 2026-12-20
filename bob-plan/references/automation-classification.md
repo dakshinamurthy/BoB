@@ -62,6 +62,14 @@ Is it a flow the user sees in the browser?
                                           no  → Manual — Exploratory
 ```
 
+## When the tool isn't there
+
+Classify by what the case needs, not by what the project has installed. When the right level needs a tool the project doesn't have (no browser test tool for a Playwright case, say), don't move the case down to a level that can run:
+
+- **Never stand in a test of the source text.** A unit test that reads a script, a stylesheet, the README or the docs as text and looks for strings proves the words are there, not that the behaviour works, and it breaks on harmless edits. The only source-text tests a plan may ask for guard a security or architecture rule that can't be checked another way ("the script never builds markup", "module A imports nothing from module B").
+- **Make it a decision for the user.** List the case in the plan's risk table as "needs <tool>, not installed", with two options: add the tool (a new dependency, so it goes into the goal contract) or run the case by hand at verify (`Manual — …`, with the steps). An unattended run doesn't choose for the user: it plans the case as manual and records the open decision.
+- Line counts and file sizes are the linter's job, not test cases.
+
 ## The automation summary
 
 Once every case is labelled, fill in the test plan's **Automation Summary** (a count and share per level, with the tool) and its **Automation Strategy**:
